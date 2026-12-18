@@ -1,7 +1,34 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import type { EventDetail } from "./data";
+
+const THEME_CHANGE_EVENT = "gfg-theme-change";
+
+function subscribeToTheme(onChange: () => void) {
+  window.addEventListener("storage", onChange);
+  window.addEventListener(THEME_CHANGE_EVENT, onChange);
+  return () => {
+    window.removeEventListener("storage", onChange);
+    window.removeEventListener(THEME_CHANGE_EVENT, onChange);
+  };
+}
+
+function getThemeSnapshot() {
+  const saved = localStorage.getItem("gfg-theme");
+  return saved ? saved === "light" : window.matchMedia("(prefers-color-scheme: light)").matches;
+}
+
+function getServerThemeSnapshot() {
+  return false;
+}
+
+function saveTheme(lightMode: boolean) {
+  localStorage.setItem("gfg-theme", lightMode ? "light" : "dark");
+  window.dispatchEvent(new Event(THEME_CHANGE_EVENT));
+}
 
 function ThemeIcon({ light }: { light: boolean }) {
   return light ? (
@@ -31,14 +58,14 @@ function EventNavigation({ lightMode, onThemeToggle }: { lightMode: boolean; onT
 
   return (
     <header className={`nav event-detail-nav ${menuOpen ? "is-menu-open" : ""}`}>
-      <a className="brand" href="/#home" aria-label="GeeksforGeeks Campus Body home"><img className="brand-logo" src="/assets/gfg-logo.png" alt="" /></a>
+      <Link className="brand" href="/#home" aria-label="GeeksforGeeks Campus Body home"><Image className="brand-logo" src="/assets/gfg-logo.png" alt="" width={42} height={29} priority /></Link>
       <button className="mobile-menu-toggle" type="button" aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"} aria-controls="event-site-navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)}><span /><span /><span /></button>
       <nav id="event-site-navigation" aria-label="Main navigation">
-        <a className="home-nav-link" href="/#home" onClick={() => setMenuOpen(false)}>HOME</a>
-        <a className="home-nav-link active" href="/events" onClick={() => setMenuOpen(false)}>EVENTS</a>
-        <a className="home-nav-link" href="/#builds" onClick={() => setMenuOpen(false)}>BUILDS</a>
-        <a className="home-nav-link" href="/#people" onClick={() => setMenuOpen(false)}>PEOPLE</a>
-        <a className="home-nav-link home-domain-link" href="/#domains" onClick={() => setMenuOpen(false)}>DOMAINS</a>
+        <Link className="home-nav-link" href="/#home" onClick={() => setMenuOpen(false)}>HOME</Link>
+        <Link className="home-nav-link active" href="/events" onClick={() => setMenuOpen(false)}>EVENTS</Link>
+        <Link className="home-nav-link" href="/#builds" onClick={() => setMenuOpen(false)}>BUILDS</Link>
+        <Link className="home-nav-link" href="/#people" onClick={() => setMenuOpen(false)}>PEOPLE</Link>
+        <Link className="home-nav-link home-domain-link" href="/#domains" onClick={() => setMenuOpen(false)}>DOMAINS</Link>
       </nav>
       <a className="instagram-link" href="https://www.instagram.com/gfg_campusbody_rbu?rpxt=ZDNlZDc0MzIxNw==" target="_blank" rel="noreferrer" aria-label="Open GFG Campus Body RBU on Instagram"><InstagramIcon /><span>@GFG_CAMPUSBODY_RBU</span></a>
       <button className="theme-toggle" type="button" onClick={onThemeToggle} aria-label={`Switch to ${lightMode ? "dark" : "light"} mode`} title={`Switch to ${lightMode ? "dark" : "light"} mode`}><ThemeIcon light={lightMode} /><span>{lightMode ? "DARK" : "LIGHT"}</span></button>
@@ -52,21 +79,15 @@ function ArrowIcon() {
 
 export default function EventDetailPage({ event, index }: { event: EventDetail; index: number }) {
   const [registered, setRegistered] = useState(false);
-  const [lightMode, setLightMode] = useState(false);
-  const [themeReady, setThemeReady] = useState(false);
+  const lightMode = useSyncExternalStore(subscribeToTheme, getThemeSnapshot, getServerThemeSnapshot);
 
   useEffect(() => {
-    const saved = localStorage.getItem("gfg-theme");
-    setLightMode(saved ? saved === "light" : window.matchMedia("(prefers-color-scheme: light)").matches);
-    setThemeReady(true);
     window.scrollTo(0, 0);
   }, [event.slug]);
 
   useEffect(() => {
-    if (!themeReady) return;
-    localStorage.setItem("gfg-theme", lightMode ? "light" : "dark");
     document.documentElement.style.colorScheme = lightMode ? "light" : "dark";
-  }, [lightMode, themeReady]);
+  }, [lightMode]);
 
   const metadata = [
     ["DATE & TIME", event.dateTime],
@@ -77,10 +98,10 @@ export default function EventDetailPage({ event, index }: { event: EventDetail; 
 
   return (
     <div className={`app event-detail-page ${lightMode ? "theme-light" : "theme-dark"}`}>
-      <EventNavigation lightMode={lightMode} onThemeToggle={() => setLightMode((mode) => !mode)} />
+      <EventNavigation lightMode={lightMode} onThemeToggle={() => saveTheme(!lightMode)} />
       <main>
         <article className="event-detail">
-          <a className="domain-back-link" href="/events"><span aria-hidden="true">←</span> BACK TO EVENTS</a>
+          <Link className="domain-back-link" href="/events"><span aria-hidden="true">←</span> BACK TO EVENTS</Link>
           <header className="event-detail-header">
             <span>EVENT / {String(index + 1).padStart(2, "0")} / {event.type}</span>
             <h1>{event.title.split("\n").map((line) => <span key={line}>{line}</span>)}</h1>
@@ -90,7 +111,7 @@ export default function EventDetailPage({ event, index }: { event: EventDetail; 
             {metadata.map(([label, value]) => <div key={label}><span>{label}</span><strong>{value}</strong></div>)}
           </section>
           <section className="event-gallery" aria-label={`${event.title.replace(/\n/g, " ")} images`}>
-            {[0, 1, 2].map((imageIndex) => <figure key={imageIndex}><img src={event.image} alt={`${event.title.replace(/\n/g, " ")} event moment ${imageIndex + 1}`} /><figcaption>FRAME_{String(imageIndex + 1).padStart(2, "0")} / CHAPTER ARCHIVE</figcaption></figure>)}
+            {[0, 1, 2].map((imageIndex) => <figure key={imageIndex}><Image src={event.image} alt={`${event.title.replace(/\n/g, " ")} event moment ${imageIndex + 1}`} fill sizes="(max-width: 600px) 100vw, 65vw" /><figcaption>FRAME_{String(imageIndex + 1).padStart(2, "0")} / CHAPTER ARCHIVE</figcaption></figure>)}
           </section>
           <section className="event-description">
             <span>EVENT OVERVIEW / FULL BRIEF</span>
