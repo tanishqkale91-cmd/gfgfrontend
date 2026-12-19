@@ -21,7 +21,7 @@ export default function EventsCatalogPage() {
 
   return (
     <div className={`app events-page ${styles.page} ${lightMode ? "theme-light" : "theme-dark"}`}>
-      <SiteNav lightMode={lightMode} onThemeToggle={() => saveSiteTheme(!lightMode)} />
+      <SiteNav lightMode={lightMode} onThemeToggle={() => saveSiteTheme(!lightMode)} active="events" />
       <main>
         <section className={styles.catalog} aria-label="Chapter events">
           <Link className="domain-back-link" href="/#home"><span aria-hidden="true">←</span> BACK HOME</Link>

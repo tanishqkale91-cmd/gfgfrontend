@@ -31,7 +31,7 @@ export default function EventDetailPage({ event, index }: { event: EventDetail; 
 
   return (
     <div className={`app event-detail-page ${lightMode ? "theme-light" : "theme-dark"}`}>
-      <SiteNav lightMode={lightMode} onThemeToggle={() => saveSiteTheme(!lightMode)} />
+      <SiteNav lightMode={lightMode} onThemeToggle={() => saveSiteTheme(!lightMode)} active="events" />
       <main>
         <article className="event-detail">
           <Link className="domain-back-link" href="/events"><span aria-hidden="true">←</span> BACK TO EVENTS</Link>

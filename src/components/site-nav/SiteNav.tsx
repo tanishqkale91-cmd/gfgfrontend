@@ -45,7 +45,7 @@ function InstagramIcon() {
   return <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" className="icon-fill" /></svg>;
 }
 
-export default function SiteNav({ lightMode, onThemeToggle }: { lightMode: boolean; onThemeToggle: () => void }) {
+export default function SiteNav({ lightMode, onThemeToggle, active }: { lightMode: boolean; onThemeToggle: () => void; active?: "events" | "mentors" }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -65,7 +65,8 @@ export default function SiteNav({ lightMode, onThemeToggle }: { lightMode: boole
       <button className="mobile-menu-toggle" type="button" aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"} aria-controls="event-site-navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)}><span /><span /><span /></button>
       <nav id="event-site-navigation" aria-label="Main navigation">
         <Link className="home-nav-link" href="/#home" onClick={() => setMenuOpen(false)}>HOME</Link>
-        <Link className="home-nav-link active" href="/events" onClick={() => setMenuOpen(false)}>EVENTS</Link>
+        <Link className={`home-nav-link ${active === "events" ? "active" : ""}`} href="/events" onClick={() => setMenuOpen(false)}>EVENTS</Link>
+        <Link className={`home-nav-link ${active === "mentors" ? "active" : ""}`} href="/mentors" onClick={() => setMenuOpen(false)}>MENTORS</Link>
         <Link className="home-nav-link" href="/#builds" onClick={() => setMenuOpen(false)}>BUILDS</Link>
         <Link className="home-nav-link" href="/#people" onClick={() => setMenuOpen(false)}>PEOPLE</Link>
         <Link className="home-nav-link home-domain-link" href="/#domains" onClick={() => setMenuOpen(false)}>DOMAINS</Link>

@@ -90,6 +90,7 @@ function SiteNav({ lightMode, setLightMode }: { lightMode: boolean; setLightMode
       <nav id="site-navigation" aria-label="Main navigation">
         <a style={{ fontSize: "15px" }} className="home-nav-link" href="/#home" onClick={() => setMenuOpen(false)}>HOME</a>
         <a style={{ fontSize: "15px" }} className="home-nav-link" href="/events" onClick={() => setMenuOpen(false)}>EVENTS</a>
+        <a style={{ fontSize: "15px" }} className="home-nav-link" href="/mentors" onClick={() => setMenuOpen(false)}>MENTORS</a>
         <a style={{ fontSize: "15px" }} className="home-nav-link" href="/#builds" onClick={() => setMenuOpen(false)}>BUILDS</a>
         <a style={{ fontSize: "15px" }} className="home-nav-link" href="/#people" onClick={() => setMenuOpen(false)}>PEOPLE</a>
         <a className="home-nav-link home-domain-link" href="/#domains" onClick={() => setMenuOpen(false)}>DOMAINS</a>
@@ -121,7 +122,9 @@ export default function HeroPage() {
     <div className={`app ${lightMode ? "theme-light" : "theme-dark"}`}>
       <StartupIntro />
       <SiteNav lightMode={lightMode} setLightMode={setLightMode} />
-      <main><Hero /></main>
+      <main>
+        <Hero />
+      </main>
     </div>
   );
 }
