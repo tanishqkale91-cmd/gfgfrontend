@@ -45,11 +45,8 @@ function InstagramIcon() {
   return <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" className="icon-fill" /></svg>;
 }
 
-<<<<<<< HEAD
 export default function SiteNav({ lightMode, onThemeToggle, active }: { lightMode: boolean; onThemeToggle: () => void; active?: "events" | "mentors" }) {
-=======
 export default function SiteNav({ lightMode, onThemeToggle, active }: { lightMode: boolean; onThemeToggle: () => void; active?: "events" | "mentors" | "domains" }) {
->>>>>>> c2da219 (Add domain pages and member profiles)
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
