@@ -45,7 +45,11 @@ function InstagramIcon() {
   return <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" className="icon-fill" /></svg>;
 }
 
+<<<<<<< HEAD
 export default function SiteNav({ lightMode, onThemeToggle, active }: { lightMode: boolean; onThemeToggle: () => void; active?: "events" | "mentors" }) {
+=======
+export default function SiteNav({ lightMode, onThemeToggle, active }: { lightMode: boolean; onThemeToggle: () => void; active?: "events" | "mentors" | "domains" }) {
+>>>>>>> c2da219 (Add domain pages and member profiles)
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -69,7 +73,11 @@ export default function SiteNav({ lightMode, onThemeToggle, active }: { lightMod
         <Link className={`home-nav-link ${active === "mentors" ? "active" : ""}`} href="/mentors" onClick={() => setMenuOpen(false)}>MENTORS</Link>
         <Link className="home-nav-link" href="/#builds" onClick={() => setMenuOpen(false)}>BUILDS</Link>
         <Link className="home-nav-link" href="/#people" onClick={() => setMenuOpen(false)}>PEOPLE</Link>
+<<<<<<< HEAD
         <Link className="home-nav-link home-domain-link" href="/#domains" onClick={() => setMenuOpen(false)}>DOMAINS</Link>
+=======
+        <Link className={`home-nav-link home-domain-link ${active === "domains" ? "active" : ""}`} href="/domains" onClick={() => setMenuOpen(false)}>DOMAINS</Link>
+>>>>>>> c2da219 (Add domain pages and member profiles)
       </nav>
       <a className="instagram-link" href="https://www.instagram.com/gfg_campusbody_rbu?rpxt=ZDNlZDc0MzIxNw==" target="_blank" rel="noreferrer" aria-label="Open GFG Campus Body RBU on Instagram"><InstagramIcon /><span>@GFG_CAMPUSBODY_RBU</span></a>
       <button className="theme-toggle" type="button" onClick={onThemeToggle} aria-label={`Switch to ${lightMode ? "dark" : "light"} mode`} title={`Switch to ${lightMode ? "dark" : "light"} mode`}><ThemeIcon light={lightMode} /><span>{lightMode ? "DARK" : "LIGHT"}</span></button>

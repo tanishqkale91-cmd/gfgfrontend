@@ -93,7 +93,11 @@ function SiteNav({ lightMode, setLightMode }: { lightMode: boolean; setLightMode
         <a style={{ fontSize: "15px" }} className="home-nav-link" href="/mentors" onClick={() => setMenuOpen(false)}>MENTORS</a>
         <a style={{ fontSize: "15px" }} className="home-nav-link" href="/#builds" onClick={() => setMenuOpen(false)}>BUILDS</a>
         <a style={{ fontSize: "15px" }} className="home-nav-link" href="/#people" onClick={() => setMenuOpen(false)}>PEOPLE</a>
+<<<<<<< HEAD
         <a className="home-nav-link home-domain-link" href="/#domains" onClick={() => setMenuOpen(false)}>DOMAINS</a>
+=======
+        <a className="home-nav-link home-domain-link" href="/domains" onClick={() => setMenuOpen(false)}>DOMAINS</a>
+>>>>>>> c2da219 (Add domain pages and member profiles)
       </nav>
       <a className="instagram-link" href="https://www.instagram.com/gfg_campusbody_rbu?rpxt=ZDNlZDc0MzIxNw==" target="_blank" rel="noreferrer" aria-label="Open GFG Campus Body RBU on Instagram">
         <InstagramIcon />

@@ -1,0 +1,74 @@
+.page { min-height: 100vh; background: radial-gradient(circle at 88% 12%, rgba(47,141,70,.12), transparent 30rem), #06100c; }
+.catalog, .detail { width: min(100% - 10vw, 1600px); margin: 0 auto; padding: 46px 0 70px; }
+.topline, .bottomline { display:flex; justify-content:space-between; align-items:center; gap:20px; color:var(--grey); font-size:9px; letter-spacing:.14em; }
+.topline .domain-back-link { margin:0; }
+.heading { margin: 42px 0 68px; }
+.eyebrow { display:block; color:var(--green-light); font-size:10px; letter-spacing:.18em; }
+.eyebrow i { color:var(--grey); font-style:normal; margin-left:10px; }
+.heading h1 { margin:18px 0 12px; color:var(--paper); font:900 clamp(68px, 9vw, 132px)/.88 "Barlow Condensed",sans-serif; letter-spacing:-.035em; }
+.heading h1 em, .detailCopy h1 em, .galleryHeading h2 em { color:var(--green); font-style:normal; }
+.heading p { max-width:540px; color:var(--grey); font-size:12px; line-height:1.8; }
+.domainGrid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:16px; }
+.domainCard { min-height:318px; position:relative; display:flex; flex-direction:column; align-items:center; justify-content:space-between; padding:30px 16px 26px; overflow:hidden; border:1px solid rgba(67,166,95,.85); background:linear-gradient(145deg,rgba(47,141,70,.12),transparent 58%),rgba(16,32,25,.82); color:var(--paper); clip-path:polygon(0 0,100% 0,100% 78%,50% 100%,0 78%); transition:transform .25s ease,background .25s ease; }
+.domainCard::before { content:""; position:absolute; width:180px; height:180px; right:-100px; bottom:-80px; border:1px solid rgba(67,166,95,.25); transform:rotate(45deg); }
+.domainCard:hover, .domainCard:focus-visible { transform:translateY(-8px); background:linear-gradient(145deg,rgba(47,141,70,.25),transparent 58%),#102019; outline:none; }
+.number { color:var(--grey); font-size:10px; letter-spacing:.16em; }
+.cardTitle { margin:auto 0; text-align:center; font:800 clamp(20px,2vw,31px)/1 "Barlow Condensed",sans-serif; text-transform:uppercase; }
+.cardRule { width:38px; height:3px; background:var(--green); }
+.cardHint { margin-top:13px; color:var(--grey); font-size:8px; letter-spacing:.12em; opacity:0; transform:translateY(5px); transition:.2s ease; }
+.domainCard:hover .cardHint, .domainCard:focus-visible .cardHint { opacity:1; transform:translateY(0); }
+.bottomline { margin-top:76px; padding-top:18px; border-top:1px solid var(--border); }
+.detail { padding-top:38px; }
+.detail > .domain-back-link { margin-bottom:34px; }
+.detailHero { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:7vw; padding:20px 0 100px; }
+.detailCopy h1 { margin:18px 0; color:var(--paper); font:900 clamp(70px,9vw,132px)/.88 "Barlow Condensed",sans-serif; letter-spacing:-.035em; text-transform:uppercase; }
+.detailCopy > p { max-width:520px; color:var(--grey); font-size:13px; line-height:1.9; }
+.focusList { display:flex; flex-wrap:wrap; gap:9px; margin-top:28px; }
+.focusList span { padding:9px 12px; border:1px solid rgba(67,166,95,.4); color:var(--paper); font-size:9px; letter-spacing:.08em; }
+.heroImage { min-height:420px; position:relative; border:1px solid rgba(67,166,95,.6); background:#102019; overflow:hidden; }
+.heroImage img, .galleryImage img { object-fit:cover; }
+.gallerySection { padding:70px 0 90px; border-top:1px solid var(--border); }
+.galleryHeading { display:flex; align-items:end; justify-content:space-between; gap:20px; margin-bottom:38px; }
+.galleryHeading h2 { margin:12px 0 0; color:var(--paper); font:900 clamp(38px,5vw,70px)/.95 "Barlow Condensed",sans-serif; }
+.galleryHeading > span { color:var(--grey); font-size:9px; letter-spacing:.14em; }
+.galleryGrid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+.galleryCard { min-width:0; }
+.galleryImage { height:250px; position:relative; overflow:hidden; border:1px solid rgba(67,166,95,.4); background:#102019; }
+.galleryImage img { transition:transform .45s ease; }
+.galleryCard:hover .galleryImage img { transform:scale(1.04); }
+.galleryImage > span { position:absolute; z-index:1; top:12px; left:12px; padding:7px 9px; color:var(--paper); background:rgba(6,16,12,.8); font-size:9px; }
+.galleryCard h3 { margin:18px 0 7px; color:var(--paper); font:700 25px/1 "Barlow Condensed",sans-serif; text-transform:uppercase; }
+.galleryCard p { max-width:360px; color:var(--grey); font-size:10px; line-height:1.8; }
+.nextDomain { display:flex; justify-content:space-between; align-items:center; gap:20px; padding:25px 0; border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+.nextDomain span { color:var(--grey); font-size:9px; letter-spacing:.15em; }
+.nextDomain strong { color:var(--green-light); font:800 clamp(26px,4vw,48px)/1 "Barlow Condensed",sans-serif; text-transform:uppercase; }
+.footer { display:flex; justify-content:space-between; gap:20px; padding:22px 5vw; border-top:1px solid var(--border); color:var(--grey); font-size:9px; letter-spacing:.12em; }
+.footer a { color:var(--green-light); }
+.notFound { min-height:70vh; display:grid; place-content:center; text-align:center; gap:20px; }
+.notFound h1 { font:900 60px "Barlow Condensed",sans-serif; }
+.notFound a { color:var(--green-light); }
+.theme-light { color-scheme:light; }
+
+@media (max-width:1100px) { .domainGrid { grid-template-columns:repeat(3,minmax(0,1fr)); } .domainCard { min-height:280px; } }
+@media (max-width:760px) { .catalog,.detail { width:calc(100% - 40px); padding-top:28px; } .heading { margin:34px 0 42px; } .domainGrid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; } .domainCard { min-height:245px; padding:22px 10px; } .cardTitle { font-size:25px; } .detailHero { grid-template-columns:1fr; gap:30px; padding-bottom:65px; } .heroImage { min-height:300px; } .gallerySection { padding:55px 0; } .galleryGrid { grid-template-columns:1fr; gap:30px; } .galleryImage { height:260px; } .galleryHeading { align-items:start; flex-direction:column; } .footer { flex-direction:column; padding:20px; } }
+@media (max-width:420px) { .domainGrid { grid-template-columns:1fr; } .domainCard { min-height:230px; } .topline > span,.bottomline span:last-child { display:none; } }
+
+.membersSection { padding: 70px 0 90px; border-top: 1px solid var(--border); }
+.memberGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.memberCard { min-width: 0; border: 1px solid rgba(67,166,95,.42); background: linear-gradient(150deg, rgba(47,141,70,.10), transparent 48%), rgba(10,24,17,.72); }
+.memberPhoto { height: 290px; position: relative; display: grid; place-items: center; overflow: hidden; border-bottom: 1px solid rgba(67,166,95,.35); background: radial-gradient(circle at 50% 35%, rgba(47,141,70,.25), transparent 55%), #0d1b13; }
+.memberPhoto img { object-fit: cover; object-position: center 30%; transition: transform .45s ease; }
+.memberCard:hover .memberPhoto img { transform: scale(1.045); }
+.memberInitials { color: rgba(238,241,231,.85); font: 900 clamp(76px, 10vw, 130px)/1 "Barlow Condensed", sans-serif; letter-spacing: -.06em; }
+.memberIndex, .memberLevel { position: absolute; z-index: 1; top: 13px; padding: 7px 9px; color: var(--paper); background: rgba(6,16,12,.82); font-size: 9px; letter-spacing: .12em; }
+.memberIndex { left: 13px; }
+.memberLevel { right: 13px; color: var(--green-light); }
+.memberInfo { padding: 20px 20px 17px; }
+.memberCourse { color: var(--green-light); font-size: 9px; letter-spacing: .14em; }
+.memberInfo h3 { margin: 11px 0 5px; color: var(--paper); font: 800 clamp(24px, 2.5vw, 34px)/1 "Barlow Condensed", sans-serif; }
+.memberRole { margin: 0; color: var(--paper); font-size: 10px; letter-spacing: .08em; }
+.memberStack { min-height: 28px; margin: 13px 0 17px; color: var(--grey); font-size: 9px; line-height: 1.7; letter-spacing: .07em; }
+.memberStats { display: flex; justify-content: space-between; align-items: center; padding-top: 13px; border-top: 1px solid var(--border); color: var(--grey); font-size: 8px; letter-spacing: .13em; }
+.memberStats strong { color: var(--green-light); font: 700 22px/1 "Barlow Condensed", sans-serif; }
+@media (max-width: 900px) { .memberGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .membersSection { padding: 55px 0; } .memberGrid { grid-template-columns: 1fr; gap: 16px; } .memberPhoto { height: 320px; } }
